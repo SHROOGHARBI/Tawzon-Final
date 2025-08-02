@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  
+  
+
+
+  <title>توازن | منصة الادخار الذكية</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            copper: '#b16854',
+            royal: '#7c7ddd',
+            lightbg: '#f8f8f1',
+            darkblue: '#092a4b',
+            glass: 'rgba(255, 255, 255, 0.15)'
+          },
+          fontFamily: {
+            tajawal: ['Tajawal', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Tajawal', sans-serif;
+      margin: 0;
+      background: #000010;
+      color: #f8f8f1;
+      overflow-x: hidden;
+      direction: rtl;
+    }
+
+    /* خلفية خطوط النيون (مقتبسة ومبسطة) */
+    .neon-bg {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background:
+        radial-gradient(circle at 20% 30%, #7c7ddd33, transparent 50%),
+        radial-gradient(circle at 80% 70%, #b1685433, transparent 50%);
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    /* خطوط متشابكة بنيون */
+    .neon-line {
+      position: absolute;
+      border-radius: 1000px;
+      filter: drop-shadow(0 0 10px #7c7dddaa);
+      opacity: 0.7;
+      animation: pulse 5s ease-in-out infinite alternate;
+    }
+
+    .line1 {
+      width: 400px;
+      height: 20px;
+      background: linear-gradient(90deg, #7c7ddd, #b16854);
+      top: 25%;
+      left: 5%;
+      transform: rotate(25deg);
+      animation-delay: 0s;
+    }
+
+    .line2 {
+      width: 350px;
+      height: 15px;
+      background: linear-gradient(90deg, #b16854, #7c7ddd);
+      top: 40%;
+      right: 10%;
+      transform: rotate(-20deg);
+      animation-delay: 2s;
+    }
+
+    .line3 {
+      width: 450px;
+      height: 25px;
+      background: linear-gradient(90deg, #7c7ddd, #b16854);
+      bottom: 30%;
+      left: 20%;
+      transform: rotate(15deg);
+      animation-delay: 1s;
+    }
+
+    @keyframes pulse {
+      0% {
+        filter: drop-shadow(0 0 8px #7c7dddaa);
+        opacity: 0.7;
+      }
+      100% {
+        filter: drop-shadow(0 0 20px #b16854ff);
+        opacity: 1;
+      }
+    }
+
+    /* زجاجية شفافه للكروت */
+    .glass-card {
+      background: rgba(255 255 255 / 0.1);
+      border: 1px solid rgba(255 255 255 / 0.2);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 32px rgba(28, 39, 75, 0.3);
+      color: #f8f8f1;
+      padding: 2rem 2.5rem;
+      max-width: 320px;
+      font-weight: 600;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .glass-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 48px #b16854cc, 0 8px 32px #7c7dddcc;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #b16854, #7c7ddd);
+      padding: 1rem 2.5rem;
+      font-weight: 700;
+      border-radius: 9999px;
+      box-shadow: 0 4px 15px #b16854aa;
+      color: #f8f8f1;
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+      cursor: pointer;
+      display: inline-block;
+      text-align: center;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 6px 20px #7c7dddff;
+      transform: scale(1.1);
+    }
+
+    body {
+  font-family: 'Tajawal', sans-serif;
+  margin: 0;
+  background: #000010;
+  color: #f8f8f1;
+  overflow-x: hidden;
+  direction: rtl;
+}
+
+.neon-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background:
+        radial-gradient(circle at 25% 25%, #7c7ddd33, transparent 60%),
+        radial-gradient(circle at 75% 75%, #b1685433, transparent 60%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .neon-line {
+      position: absolute;
+      border-radius: 1000px;
+      filter: drop-shadow(0 0 8px);
+      opacity: 0.5;
+      animation: pulse 6s ease-in-out infinite alternate;
+    }
+
+    .line1 {
+      width: 400px;
+      height: 20px;
+      background: linear-gradient(90deg, #7c7ddd99, #b1685499);
+      top: 20%;
+      left: 5%;
+      transform: rotate(25deg);
+    }
+
+    .line2 {
+      width: 350px;
+      height: 18px;
+      background: linear-gradient(90deg, #b1685499, #7c7ddd99);
+      top: 45%;
+      right: 10%;
+      transform: rotate(-20deg);
+      animation-delay: 2s;
+    }
+
+    .line3 {
+      width: 450px;
+      height: 22px;
+      background: linear-gradient(90deg, #7c7ddd99, #b1685499);
+      bottom: 25%;
+      left: 18%;
+      transform: rotate(15deg);
+      animation-delay: 4s;
+    }
+
+    @keyframes pulse {
+      0% {
+        filter: drop-shadow(0 0 6px #7c7ddd99);
+        opacity: 0.4;
+      }
+      100% {
+        filter: drop-shadow(0 0 20px #b1685477);
+        opacity: 0.8;
+      }
+    }
+
+
+
+.glass-card {
+  background: rgba(255 255 255 / 0.08);
+  border: 1px solid rgba(255 255 255 / 0.15);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 1.5rem;
+  box-shadow: 0 6px 24px rgba(28, 39, 75, 0.2);
+  color: #f8f8f1;
+  padding: 2rem 2.5rem;
+  max-width: 320px;
+  font-weight: 600;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.glass-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 32px #b1685499, 0 6px 24px #7c7ddd99;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #a08055, #6a6aa8);
+  padding: 1.25rem 3rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  border-radius: 9999px;
+  box-shadow: 0 3px 10px #a0805599;
+  color: #f8f8f1;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  cursor: pointer;
+  display: inline-block;
+  text-align: center;
+}
+.btn-primary:hover {
+  box-shadow: 0 5px 15px #6a6aa8cc;
+  transform: scale(1.1);
+}
+.container h1{
+
+    font-size: 5.5rem;
+
+}
+h1 {
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  background: linear-gradient(to right, #a08055, #6a6aa8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+p {
+  font-size: 1.5rem;
+  color: #b0b0b0cc;
+  line-height: 1.6;
+  max-width: 480px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4rem;
+  flex-wrap: wrap;
+}
+
+.content {
+  flex: 1 1 400px;
+}
+
+.cards {
+  flex: 1 1 400px;
+  position: relative;
+  perspective: 1500px;
+}
+
+.card {
+  position: absolute;
+  width: 320px;
+  height: 200px;
+  border-radius: 1.5rem;
+  padding: 2rem;
+  color: white;
+  font-weight: 600;
+  font-size: 1.125rem;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, rgba(28,28,28,0.3), rgba(28,28,28,0.1));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255 255 255 / 0.2);
+  box-shadow: 0 10px 30px rgba(28, 28, 28, 0.3);
+  transition: transform 0.4s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+.card:hover {
+  transform: translateY(-15px) scale(1.05);
+  box-shadow: 0 15px 30px rgba(113, 111, 240, 0.5);
+}
+
+/* ترتيب الكروت */
+.card1 {
+  top: 0;
+  left: 0;
+  background: linear-gradient(135deg, #7c7ddd88, #b1685488);
+  border: 1px solid rgba(255 255 255 / 0.2);
+  box-shadow: 0 15px 30px #7c7ddd88;
+}
+.card2 {
+  top: 80px;
+  left: 50px;
+  background: linear-gradient(135deg, #b1685488, #7c7ddd88);
+  border: 1px solid rgba(255 255 255 / 0.2);
+  box-shadow: 0 15px 30px #b1685488;
+  z-index: -1;
+}
+
+/* نص داخل البطاقة */
+.card-number {
+  letter-spacing: 0.2em;
+  font-size: 1.25rem;
+  margin-bottom: 1.2rem;
+  user-select: none;
+}
+.card-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  opacity: 0.7;
+  user-select: none;
+}
+
+/* زر في الأعلى */
+nav {
+  display: flex;
+  justify-content: flex-start;
+  padding: 2rem 4rem;
+  z-index: 10;
+  position: relative;
+}
+nav ul {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+nav ul li a {
+  color: #f8f8f188;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+nav ul li a:hover {
+  color: #a08055;
+}
+
+/* زر التسجيل */
+.btn-login {
+  background: #a08055;
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  color: white;
+  box-shadow: 0 5px 15px #a0805599;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+  border: none;
+}
+.btn-login:hover {
+  background: #6a6aa8;
+  box-shadow: 0 5px 20px #6a6aa8cc;
+}
+
+/* زر التسجيل الجديد */
+.btn-register {
+  background: transparent;
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  color: #a08055;
+  border: 2px solid #a08055;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.btn-register:hover {
+  background: #a08055;
+  color: white;
+  box-shadow: 0 5px 15px #a0805599;
+}
+
+/* استجابة الهواتف */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column-reverse;
+    padding: 2rem 1rem;
+    gap: 3rem;
+  }
+  .cards {
+    position: relative;
+    height: 450px;
+    width: 100%;
+  }
+  .card {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    margin: 1rem auto;
+    width: 90%;
+    max-width: 350px;
+    transform: none !important;
+    box-shadow: 0 10px 30px rgba(28, 28, 28, 0.3);
+  }
+}
+
+
+    /* التخطيط */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+    }
+
+    /* نص اليمين */
+    .content {
+      flex: 1 1 400px;
+    }
+
+    /* كروت اليسار */
+    .cards {
+      flex: 1 1 400px;
+      position: relative;
+      perspective: 1500px;
+    }
+
+    .card {
+      position: absolute;
+      width: 320px;
+      height: 200px;
+      border-radius: 1.5rem;
+      padding: 2rem;
+      color: white;
+      font-weight: 600;
+      font-size: 1.125rem;
+      box-sizing: border-box;
+      background: linear-gradient(135deg, rgba(28,28,28,0.3), rgba(28,28,28,0.1));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255 255 255 / 0.2);
+      box-shadow: 0 10px 30px rgba(28, 28, 28, 0.5);
+      transition: transform 0.4s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-15px) scale(1.05);
+      box-shadow: 0 20px 40px rgba(113, 111, 240, 0.7);
+    }
+
+    /* ترتيب الكروت */
+    .card1 {
+      top: 0;
+      left: 0;
+      background: linear-gradient(135deg, #7c7dddaa, #b16854aa);
+      border: 1px solid rgba(255 255 255 / 0.3);
+      box-shadow: 0 20px 40px #7c7dddcc;
+    }
+    .card2 {
+      top: 80px;
+      left: 50px;
+      background: linear-gradient(135deg, #b16854aa, #7c7dddaa);
+      border: 1px solid rgba(255 255 255 / 0.3);
+      box-shadow: 0 20px 40px #b16854cc;
+      z-index: -1;
+    }
+
+    /* نص داخل البطاقة */
+    .card-number {
+      letter-spacing: 0.2em;
+      font-size: 1.25rem;
+      margin-bottom: 1.2rem;
+      user-select: none;
+    }
+    .card-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      opacity: 0.8;
+      user-select: none;
+    }
+
+    /* زر في الأعلى */
+    nav {
+      display: flex;
+      justify-content: flex-start;
+      padding: 2rem 4rem;
+      z-index: 10;
+      position: relative;
+    }
+    nav ul {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li a {
+      color: #f8f8f1cc;
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    nav ul li a:hover {
+      color: #b16854;
+    }
+
+    /* زر التسجيل */
+    .btn-login {
+      background: #b16854;
+      padding: 0.75rem 2rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      color: white;
+      box-shadow: 0 5px 15px #b16854cc;
+      transition: background-color 0.3s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-login:hover {
+      background: #7c7ddd;
+      box-shadow: 0 5px 20px #7c7dddcc;
+    }
+
+    /* زر التسجيل الجديد */
+    .btn-register {
+      background: transparent;
+      padding: 0.75rem 2rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      color: #b16854;
+      border: 2px solid #b16854;
+      box-shadow: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .btn-register:hover {
+      background: #b16854;
+      color: white;
+      box-shadow: 0 5px 15px #b16854cc;
+    }
+
+    /* استجابة الهواتف */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column-reverse;
+        padding: 2rem 1rem;
+        gap: 3rem;
+      }
+      .cards {
+        position: relative;
+        height: 450px;
+        width: 100%;
+      }
+      .card {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        margin: 1rem auto;
+        width: 90%;
+        max-width: 350px;
+        transform: none !important;
+        box-shadow: 0 10px 30px rgba(28, 28, 28, 0.3);
+      }
+    }
+
+/* Glass Card */
+.glass-card {
+  background: rgba(255 255 255 / 0.08);
+  border: 1px solid rgba(255 255 255 / 0.15);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 1.5rem;
+  box-shadow: 0 8px 32px rgba(28, 39, 75, 0.3);
+  color: inherit;
+  padding: 2rem 1.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.glass-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 40px #b1685499, 0 10px 30px #7c7ddd99;
+}
+  </style>
+</head>
+<body>
+
+  <!-- النافبار -->
+  <nav class="flex items-center px-8 py-4">
+    <ul class="flex gap-10 list-none p-0 m-0">
+      <li><a href="#">الرئيسية</a></li>
+      <li><a href="#features">مميزاتنا</a></li>
+      <li><a href="#course"> دوراتنا</a></li>
+      <li><a href="#save">ادخر الآن</a></li>
+      <li><a href="#financial-advisor">  ميزان</a></li>
+      <li><a href="#change">  مستشارك المالي</a></li>
+      <li><a href="#plan">ارسم خطتك الذكية</a></li>
+    </ul>
+  
+  </nav>
+  
+
+  <!-- الخلفية النيون -->
+  <div class="neon-bg">
+    <div class="neon-line line1"></div>
+    <div class="neon-line line2"></div>
+    <div class="neon-line line3"></div>
+  </div>
+
+  <!-- القسم الرئيسي -->
+  <section class="container">
+    <div class="content" data-aos="fade-right">
+      <h1>منصة الادخار الذكي</h1>
+      <p>بطاقة افتراضية ذكية، خطط مرنة، وأمان فائق لإدارة مستقبلك المالي بثقة.</p>
+      <button class="btn-primary mt-8"> ابدأ الادخار الآن</button>
+    </div>
+
+    <div class="cards" data-aos="fade-left">
+      <div class="card card1 glass-card">
+        <div class="card-number">2469 2335 5662 ****</div>
+        <div class="card-info">
+          <span>اسم المستخدم</span>
+          <span>10/30</span>
+        </div>
+      </div>
+      <div class="card card2 glass-card">
+        <div class="card-number">7860 5645 1245 ****</div>
+        <div class="card-info">
+          <span>اسم المستخدم</span>
+          <span>09/30</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="relative text-lightbg font-tajawal pt-32 pb-20 overflow-hidden">
+    <!-- إعادة استخدام خلفية النيون من الهيرو -->
+  <!-- خلفية النيون الموحدة -->
+<div class="neon-bg">
+    <div class="neon-line line1"></div>
+    <div class="neon-line line2"></div>
+    <div class="neon-line line3"></div>
+  </div>
+  
+  
+    <div class="container mx-auto flex flex-col items-center px-6">
+      <h2 class="text-4xl md:text-5xl font-black bg-gradient-to-r from-copper to-royal bg-clip-text text-transparent text-center mb-12">
+        مميزات منصة توازن
+      </h2>
+  
+      <p class="text-2xl text-center text-lightbg/80 mb-12">
+      اخترنا لك المميزات بعناية لتكون رحلة الادخار أسهل وأكثر حماس!
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-4xl">
+        <div class="glass-card text-center">
+          <div class="text-5xl text-royal mb-4"><i class="fas fa-credit-card"></i></div>
+          <h3 class="text-2xl font-bold mb-2">بطاقة افتراضية ذكية</h3>
+          <p class="text-lightbg/80 leading-relaxed">
+            تحكم بنفقاتك بدون بطاقة فيزيائية، بأمان وسرعة.
+          </p>
+        </div>
+        <div class="glass-card text-center">
+          <div class="text-5xl text-copper mb-4"><i class="fas fa-wallet"></i></div>
+          <h3 class="text-2xl font-bold mb-2">خطط ادخار مرنة</h3>
+          <p class="text-lightbg/80 leading-relaxed">
+            تشكيلة خطط تناسب أهدافك اليومية والشهرية بكل سهولة.
+          </p>
+        </div>
+        <div class="glass-card text-center">
+          <div class="text-5xl text-royal mb-4"><i class="fas fa-shield-alt"></i></div>
+          <h3 class="text-2xl font-bold mb-2">أمان فائق</h3>
+          <p class="text-lightbg/80 leading-relaxed">
+            تشفير عالي المستوى لحماية بياناتك وأموالك.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+<!---->
+
+
+<section id="course" class="relative text-lightbg font-tajawal pt-32 pb-20 overflow-hidden">
+  <!-- خلفية النيون -->
+  <div class="neon-bg">
+    <div class="neon-line line1"></div>
+    <div class="neon-line line2"></div>
+    <div class="neon-line line3"></div>
+  </div>
+
+  <div class="container mx-auto px-4 max-w-4xl flex flex-col items-center text-center">
+    <h2 class="text-4xl md:text-5xl font-black bg-gradient-to-r from-copper to-royal bg-clip-text text-transparent mb-8">
+      دوراتنا التدريبية الذكية  
+    </h2>
+
+    <p class="text-2xl text-lightbg/80 mb-10 max-w-2xl">
+      نقدّم لك تجربة تعلم ذكية مخصصة لك، باستخدام أحدث تقنيات الذكاء الاصطناعي!
+    </p>
+
+    <div class="rounded-2xl overflow-hidden shadow-2xl backdrop-blur-md bg-white/10 border border-white/20 w-full max-w-3xl">
+      <video controls class="w-full h-auto">
+        <source src="/static/standar_8.mov" type="video/mp4">
+        متصفحك لا يدعم تشغيل الفيديو.
+      </video>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section id="save" class="relative text-lightbg font-tajawal pt-32 pb-20 overflow-hidden">
+  <!-- خلفية النيون -->
+  <div class="neon-bg">
+    <div class="neon-line line1"></div>
+    <div class="neon-line line2"></div>
+    <div class="neon-line line3"></div>
+  </div>
+
+  <div class="container mx-auto flex flex-col items-center px-6">
+    <h2 class="text-4xl md:text-5xl font-black bg-gradient-to-r from-copper to-royal bg-clip-text text-transparent text-center mb-4">
+      فئات الادخار
+    </h2>
+    <p class="text-2xl text-center text-lightbg/80 mb-12">
+      خطط ادخار ذكية، جوائز محفزة، وكل شيء جاهز لك من أول يوم!
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 w-full max-w-6xl">
+
+      <!-- بطاقة الأساسية -->
+<div class="glass-card text-center p-6 rounded-xl shadow-xl hover:scale-105 transition-all duration-300">
+  <h3 class="text-2xl font-bold mb-4">البطاقة الأساسية</h3>
+  <div class="flex items-center justify-center gap-2 mb-2 text-xl">
+    <!-- فيس المال -->
+    <span class="text-amber-400 text-2xl">💰</span>
+    <span>1000 ريال</span>
+  </div>
+  <div class="flex items-center justify-center gap-2 mb-4 text-lightbg/80 text-base">
+    <!-- فيس الساعة -->
+    <span class="text-sky-400 text-2xl">⏳</span>
+    <span>6 شهور</span>
+  </div>
+  <p class="text-sm text-lightbg/60 mb-6">لأول تجربة ادخار... جوائز بسيطة وممتعة!</p>
+  <button onclick="openModal('basic')" class="btn-primary mb-2 w-full"> الجوائز</button>
+  <button onclick="selectCard('basic')" class="btn-primary w-full">اختيار هذه البطاقة</button>
+</div>
+
+<!-- بطاقة الشاملة -->
+<div class="glass-card text-center p-6 rounded-xl shadow-xl hover:scale-105 transition-all duration-300">
+  <h3 class="text-2xl font-bold mb-4">البطاقة الشاملة</h3>
+  <div class="flex items-center justify-center gap-2 mb-2 text-xl">
+    <span class="text-amber-400 text-2xl">💰</span>
+    <span>2000 ريال</span>
+  </div>
+  <div class="flex items-center justify-center gap-2 mb-4 text-lightbg/80 text-base">
+    <span class="text-sky-400 text-2xl">⏳</span>
+    <span>12 شهر</span>
+  </div>
+  <p class="text-sm text-lightbg/60 mb-6">لتجربة أعمق وجوائز تحفزك على الاستمرار!</p>
+  <button onclick="openModal('premium')" class="btn-primary mb-2 w-full">الجوائز </button>
+  <button onclick="selectCard('premium')" class="btn-primary w-full">اختيار هذه البطاقة</button>
+</div>
+
+<!-- بطاقة المتقدمة -->
+<div class="glass-card text-center p-6 rounded-xl shadow-xl hover:scale-105 transition-all duration-300">
+  <h3 class="text-2xl font-bold mb-4">البطاقة المتقدمة</h3>
+  <div class="flex items-center justify-center gap-2 mb-2 text-xl">
+    <span class="text-amber-400 text-2xl">💰</span>
+    <span>5000 ريال</span>
+  </div>
+  <div class="flex items-center justify-center gap-2 mb-4 text-lightbg/80 text-base">
+    <span class="text-sky-400 text-2xl">⏳</span>
+    <span>16 شهر</span>
+  </div>
+  <p class="text-sm text-lightbg/60 mb-6">للجادين فقط! جوائز قيمة وخطط طويلة الأمد.</p>
+  <button onclick="openModal('advanced')" class="btn-primary mb-2 w-full"> الجوائز</button>
+  <button onclick="selectCard('advanced')" class="btn-primary w-full">اختيار هذه البطاقة</button>
+</div>
+
+
+  <!-- مودال عرض الجوائز -->
+  <div id="modal-bg" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50 flex items-center justify-center">
+    <div class="bg-darkbg p-8 rounded-xl w-11/12 max-w-md text-white relative">
+      <button onclick="closeModal()" class="absolute top-2 left-3 text-xl text-white hover:text-rose-400">×</button>
+      <h3 id="modal-title" class="text-2xl font-bold mb-4 text-center">تفاصيل البطاقة</h3>
+      <div id="modal-prizes" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- مودال تأكيد اختيار البطاقة -->
+  <!-- مودال تأكيد اختيار البطاقة -->
+<div id="success-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50 flex items-center justify-center">
+  <div class="bg-gradient-to-r from-copper to-royal bg-opacity-80 backdrop-blur-md p-8 rounded-xl w-10/12 max-w-sm text-white text-center shadow-lg border border-white/20">
+    <h3 class="text-2xl font-black mb-4">🎉 تم اختيار البطاقة بنجاح!</h3>
+    <p class="mb-6 text-lightbg/90">انطلق في رحلة ادخار ممتعة مع جوائز تحفزك خطوة بخطوة.</p>
+    <button onclick="closeSuccessModal()" class="btn-primary w-full max-w-xs mx-auto">
+      تم
+    </button>
+  </div>
+</div>
+
+</section>
+
+<!-- سكربت التحكم -->
+<script>
+  const prizes = {
+    basic: [
+      { title: "لابتوب", icon: "static/image copy/la.png" },
+      { title: "سماعات رأس", icon: "static/image copy/R.74258e58ed833abeba401931accfa0ac-removebg-preview.png" },
+      { title: "كرسي ألعاب", icon: "static/image copy/ke.png" },
+    ],
+    premium: [
+      { title: "جهاز ألعاب", icon: "static/image copy/son.png" },
+      { title: "تابلت ذكي", icon: "static/image copy/ip.png" },
+      { title: "سكوتر كهربائي", icon: "static/image copy/resize-removebg-preview.png" },
+    ],
+    advanced: [
+      { title: "ايفون", icon: "static/image copy/ph.png" },
+      { title: "شاحن", icon: "static/image copy/61JDrz7DmJL._AC_SL1500_-removebg-preview.png" },
+      { title: "ساعة ابل", icon: "static/image copy/wh.png" },
+    ]
+  };
+
+  function openModal(type) {
+    const modal = document.getElementById('modal-bg');
+    const title = document.getElementById('modal-title');
+    const prizeList = document.getElementById('modal-prizes');
+
+    // تحديث العنوان
+    if (type === 'basic') title.textContent = 'تفاصيل البطاقة الأساسية';
+    else if (type === 'premium') title.textContent = 'تفاصيل البطاقة الشاملة';
+    else if (type === 'advanced') title.textContent = 'تفاصيل البطاقة المتقدمة';
+
+    // توليد الجوائز
+    prizeList.innerHTML = '';
+    prizes[type].forEach(prize => {
+      const item = document.createElement('div');
+      item.className = "flex items-center gap-4 bg-white/5 p-3 rounded-lg transition-transform transform hover:scale-105 hover:shadow-lg active:scale-95 cursor-pointer";
+      item.innerHTML = `
+        <img src="${prize.icon}" alt="${prize.title}" class="w-10 h-10">
+        <span class="text-lg">${prize.title}</span>
+      `;
+      prizeList.appendChild(item);
+    });
+
+    modal.classList.remove('hidden');
+  }
+
+  function closeModal() {
+    const modal = document.getElementById('modal-bg');
+    modal.classList.add('hidden');
+  }
+
+  function selectCard(type) {
+    closeModal();
+    setTimeout(() => {
+      document.getElementById('success-modal').classList.remove('hidden');
+    }, 300);
+  }
+
+  function closeSuccessModal() {
+    document.getElementById('success-modal').classList.add('hidden');
+  }
+</script>
+
+
+
+
+
+
+
+
+
+
+
+<!-- قسم الاستشارة -->
+<section id="financial-advisor" class="relative text-lightbg font-tajawal pt-16 pb-20 bg-darkbg rounded-xl max-w-4xl mx-auto px-6 shadow-lg">
+  <h2 class="text-3xl font-black bg-gradient-to-r from-copper to-royal bg-clip-text text-transparent text-center mb-8">
+    ميزان
+  </h2>
+
+  <form id="advisor-form" class="space-y-6">
+    <div>
+      <label for="income" class="block mb-2 font-semibold text-lg">كم دخلك الشهري؟</label>
+<input type="number" id="income" name="income" min="0" required placeholder="مثلاً 8000" class="w-full rounded-lg p-3 font-semibold text-[#b76e79] placeholder-[#b76e7990]" />
+    </div>
+    <div>
+      <label for="saving" class="block mb-2 font-semibold text-lg">كم تقدر تدخر شهريًا؟</label>
+      <input type="number" id="saving" name="saving" min="0" required placeholder="مثلاً 1000" class="w-full rounded-lg p-3 font-semibold text-[#b76e79] placeholder-[#b76e7990]" />
+    </div>
+
+    <button type="submit" class="btn-primary w-full py-3 font-bold text-lg">اعرف البطاقة المناسبة</button>
+  </form>
+</section>
+
+
+<!-- مودال عرض البطاقة المناسبة -->
+<!-- مودال عرض البطاقة المناسبة -->
+<div id="recommendation-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50 flex items-center justify-center px-4">
+    <div class="bg-darkbg p-6 rounded-2xl max-w-md w-full relative text-white text-center shadow-xl">
+  
+      <!-- زر الإغلاق -->
+      <button onclick="closeRecommendation()" class="absolute top-2 right-3 text-2xl hover:text-rose-400">×</button>
+  
+      <!-- العنوان -->
+      <h3 class="text-2xl font-bold mb-6"> البطاقة الأنسب لك</h3>
+  
+      <!-- البطاقة المناسبة -->
+      <div id="recommended-card" class="flex justify-center mb-6"></div>
+  
+      <!-- زر "أحتاج استشارة" -->
+      <button id="open-inquiry-btn" class="btn-primary w-full py-3 font-bold text-lg">
+        أحتاج استشارة 📩
+      </button>
+  
+      <!-- نموذج الاستفسار -->
+      <form id="inquiry-form" class="mt-4 hidden text-right">
+        <label for="inquiry" class="block mb-2">ما هو استفسارك؟</label>
+        <textarea id="inquiry" rows="3" required class="w-full rounded-lg p-3 font-semibold text-[#b76e79] placeholder-[#b76e7990]"></textarea>
+        <button type="submit" class="btn-primary w-full mt-3">إرسال الاستفسار</button>
+        <p id="thank-you" class="text-lightbg/80 text-center mt-3 hidden font-bold"> تم استلام استفسارك، شكرًا لك!</p>
+    </form>
+    </div>
+  </div>
+  
+  <script>
+    const form = document.getElementById('advisor-form');
+    const modal = document.getElementById('recommendation-modal');
+    const cardContainer = document.getElementById('recommended-card');
+    const inquiryForm = document.getElementById('inquiry-form');
+    const inquiryTextarea = document.getElementById('inquiry');
+    const thankYouMsg = document.getElementById('thank-you');
+  
+    const cardsHTML = {
+      basic: `
+        <div class="glass-card text-center p-6 rounded-xl shadow-xl w-full">
+          <h3 class="text-2xl font-bold mb-2">البطاقة الأساسية</h3>
+          <p class="text-xl font-semibold mb-1">1000 ريال</p>
+          <p class="text-white/70 mb-2">مدة الادخار: 6 شهور</p>
+          <p class="text-sm text-white/60">مناسبة لبداية مشوارك في الادخار 🎯</p>
+        </div>
+      `,
+      premium: `
+        <div class="glass-card text-center p-6 rounded-xl shadow-xl w-full">
+          <h3 class="text-2xl font-bold mb-2">البطاقة الشاملة</h3>
+          <p class="text-xl font-semibold mb-1">2000 ريال</p>
+          <p class="text-white/70 mb-2">مدة الادخار: 12 شهر</p>
+          <p class="text-sm text-white/60">توازن رائع بين المدة والمكافآت 💎</p>
+        </div>
+      `,
+      advanced: `
+        <div class="glass-card text-center p-6 rounded-xl shadow-xl w-full">
+          <h3 class="text-2xl font-bold mb-2">البطاقة المتقدمة</h3>
+          <p class="text-xl font-semibold mb-1">5000 ريال</p>
+          <p class="text-white/70 mb-2">مدة الادخار: 16 شهر</p>
+          <p class="text-sm text-white/60">للمدخرين الطموحين الباحثين عن جوائز فاخرة 🏆</p>
+        </div>
+      `
+    };
+  
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const income = +form.income.value;
+      const saving = +form.saving.value;
+  
+      let selected = 'basic';
+      if (income >= 15000 && saving >= 3000) selected = 'advanced';
+      else if (income >= 7000 && saving >= 1500) selected = 'premium';
+  
+      cardContainer.innerHTML = cardsHTML[selected];
+      modal.classList.remove('hidden');
+      inquiryForm.classList.add('hidden');
+      thankYouMsg.classList.add('hidden');
+    });
+  
+    function closeRecommendation() {
+      modal.classList.add('hidden');
+    }
+  
+    document.getElementById('open-inquiry-btn').addEventListener('click', () => {
+      inquiryForm.classList.remove('hidden');
+      thankYouMsg.classList.add('hidden');
+    });
+  
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inquiry = inquiryTextarea.value.trim();
+      if (!inquiry) return;
+  
+      const stored = JSON.parse(localStorage.getItem('advisorInquiries') || '[]');
+      stored.push({ message: inquiry, date: new Date().toISOString() });
+      localStorage.setItem('advisorInquiries', JSON.stringify(stored));
+  
+      inquiryForm.reset();
+      thankYouMsg.classList.remove('hidden');
+    });
+  </script>
+  
+
+  <!---->
+  <!-- ✅ Section: مساعد الشريعة (محادثة AI) -->
+  <section id="change" class="relative text-lightbg font-tajawal pt-32 pb-20 overflow-hidden">
+    <!-- خلفية النيون -->
+  <div class="neon-bg">
+    <div class="neon-line line1"></div>
+    <div class="neon-line line2"></div>
+    <div class="neon-line line3"></div>
+  </div>
+
+  <div class="container mx-auto px-4 max-w-3xl">
+    <h2 class="text-4xl md:text-5xl font-black bg-gradient-to-r from-copper to-royal bg-clip-text text-transparent text-center mb-10">
+      مستشارك المالي في معايير AAOIFI
+    </h2>
+
+    <!-- واجهة الدردشة -->
+    <div class="bg-white/10 backdrop-blur-md rounded-2xl shadow-2xl p-6 md:p-10 text-lightbg space-y-4 max-h-[500px] overflow-y-auto" id="chat-container">
+      <!-- الرسائل تظهر هنا -->
+    </div>
+
+    <!-- نموذج الإدخال -->
+    <!-- نموذج الإدخال (تعديل: محاذاة وسط عمودية) -->
+<!-- ✅ نموذج الإدخال (مركزي ومحاذاة مثالية) -->
+<!-- ✅ نموذج إدخال داخل بطاقة زجاجية -->
+<div class="w-full md:max-w-xl mx-auto mt-10 bg-white/10 backdrop-blur-md border border-white/10 rounded-2xl p-6 shadow-xl">
+  <form id="input-form" onsubmit="submitQuestion(event)" class="space-y-4">
+    <textarea id="question" rows="3" placeholder="اكتب سؤالك هنا..."
+      class="w-full rounded-xl p-4 bg-white/10 backdrop-blur-md border border-white/20 text-lightbg placeholder:text-lightbg/50 focus:outline-none"></textarea>
+    
+    <div class="text-center">
+      <button type="submit" class="btn-primary px-10 py-3 text-lg font-bold">إرسال</button>
+    </div>
+  </form>
+</div>
+
+  </div>
+</section>
+
+<!-- ✅ ستايل فقاعات الدردشة -->
+<style>
+  .bubble {
+    padding: 14px 20px;
+    border-radius: 18px;
+    max-width: 75%;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+  .user-bubble {
+    background: linear-gradient(to right, #b16854, #7c7ddd99);
+    color: white;
+    align-self: flex-end;
+    margin-right: auto;
+    border-top-left-radius: 0;
+  }
+  .bot-bubble {
+    background: linear-gradient(to right, #fff8dd, #7c7ddd99);
+    color: #333;
+    align-self: flex-start;
+    margin-left: auto;
+    border-top-right-radius: 0;
+  }
+</style>
+
+<!-- ✅ سكربت التحكم بالدردشة -->
+<script>
+  const chatContainer = document.getElementById("chat-container");
+
+  function appendMessage(text, isUser = false) {
+    const div = document.createElement("div");
+    div.classList.add("bubble", isUser ? "user-bubble" : "bot-bubble");
+    div.textContent = text;
+    chatContainer.appendChild(div);
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+  }
+
+  async function submitQuestion(event) {
+    event.preventDefault();
+    const input = document.getElementById("question");
+    const question = input.value.trim();
+    if (!question) return;
+
+    appendMessage(question, true);
+    input.value = "";
+
+    try {
+      const res = await fetch("/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question })
+      });
+      const data = await res.json();
+      appendMessage(data.answer, false);
+    } catch (error) {
+      appendMessage("حدث خطأ أثناء إرسال سؤالك. حاول مرة أخرى.", false);
+    }
+  }
+</script>
+  <!---->
+
+
+
+
+
+
+
+<!-- ✅ Section: إنشاء خطة ادخار -->
+<!-- ✅ Section: إنشاء خطة ادخار -->
+<section  id="plan" class="relative text-lightbg font-tajawal pt-32 pb-20 overflow-hidden">
+  <!-- خلفية النيون -->
+  <div class="neon-bg">
+    <div class="neon-line line1"></div>
+    <div class="neon-line line2"></div>
+    <div class="neon-line line3"></div>
+  </div>
+
+  <!-- ✅ تعديل هنا للتوسيط -->
+  <div class="flex justify-center">
+    <div class="px-4 w-full max-w-2xl">
+      <h2 class="text-4xl md:text-5xl font-black bg-gradient-to-r from-copper to-royal bg-clip-text text-transparent text-center mb-10">
+        ارسم خطتك الذكية
+      </h2>
+
+      <form method="post" action="/generate" enctype="application/x-www-form-urlencoded"
+        class="bg-white/10 backdrop-blur-md rounded-2xl shadow-2xl p-6 md:p-10 space-y-6 text-lightbg">
+
+        <div>
+          <label for="age" class="font-bold block mb-2">العمر:</label>
+          <input type="number" name="age" required
+            class="w-full rounded-lg p-3 bg-white/10 border border-white/20 text-lightbg placeholder:text-lightbg/50 focus:outline-none" />
+        </div>
+
+        <div>
+          <label for="income_source" class="font-bold block mb-2">مصدر الدخل:</label>
+          <input type="text" name="income_source" required
+            class="w-full rounded-lg p-3 bg-white/10 border border-white/20 text-lightbg placeholder:text-lightbg/50 focus:outline-none" />
+        </div>
+
+        <div>
+          <label for="monthly_income" class="font-bold block mb-2">الدخل الشهري (ريال):</label>
+          <input type="number" step="0.01" name="monthly_income" required
+            class="w-full rounded-lg p-3 bg-white/10 border border-white/20 text-lightbg placeholder:text-lightbg/50 focus:outline-none" />
+        </div>
+
+        <div>
+          <label for="savings_goal" class="font-bold block mb-2">المبلغ المستهدف للادخار (ريال):</label>
+          <input type="number" step="0.01" name="savings_goal" required
+            class="w-full rounded-lg p-3 bg-white/10 border border-white/20 text-lightbg placeholder:text-lightbg/50 focus:outline-none" />
+        </div>
+
+        <div>
+          <label for="goal_description" class="font-bold block mb-2">الهدف من الادخار:</label>
+          <textarea name="goal_description" rows="3" required
+            class="w-full rounded-lg p-3 bg-white/10 border border-white/20 text-lightbg placeholder:text-lightbg/50 focus:outline-none"></textarea>
+        </div>
+
+        <div>
+          <label for="start_month" class="font-bold block mb-2">بداية الادخار (مثال: أغسطس 2025):</label>
+          <input type="text" name="start_month" required
+            class="w-full rounded-lg p-3 bg-white/10 border border-white/20 text-lightbg placeholder:text-lightbg/50 focus:outline-none" />
+        </div>
+
+        <button type="submit"
+          class="btn-primary w-full py-3 text-lg font-bold transition hover:scale-105 duration-300">
+          توليد الخطة
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+
+  <!-- AOS -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true,
+    });
+  </script>
+
+
+
+
+
+</body>
+</html>
